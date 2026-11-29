@@ -67,7 +67,7 @@ def page(fname, title, body, cls=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} | Ainur Nygmet</title>
 <meta name="description" content="Ainur Nygmet: mechanical engineer and robotics founder building intelligent physical systems.">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=3"></head><body>
 <header><div class="bar"><a class="brand" href="index.html">AINUR NYGMET</a><nav>{nav}</nav></div></header>
 <main class="{cls}">{body}</main>
 <footer>© Ainur Nygmet · <a href="https://www.linkedin.com/in/nygmetainur">LinkedIn</a> · <a href="https://github.com/nygmeta/OpenLabAI">OpenLabAI on GitHub</a></footer>
