@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retina Chip | Ainur Nygmet</title>
+<meta name="description" content="Ainur Nygmet: mechanical engineer and robotics founder building intelligent physical systems.">
+<link rel="stylesheet" href="style.css?v=3"></head><body>
+<header><div class="bar"><a class="brand" href="index.html">AINUR NYGMET</a><nav><a href="index.html">Home</a><a href="lab-automation.html">Lab Automation</a><a href="openlabai.html">OpenLabAI</a><a href="humanoids.html">Humanoids</a><a href="retina-chip.html" class=on>Retina Chip</a><a href="nur-lighting.html">Nur Lighting</a><a href="robotics.html">Robotics</a><a href="spiderharp.html">SpiderHarp</a><a href="art.html">Art</a><a href="about.html">About</a></nav></div></header>
+<main class="sq">
+<h1>Retina Chip</h1>
+<p>This is a project I worked on with a visual neuroscience collaborator. We explored an organ-on-a-chip approach for neuroscience, starting with the eye: keep a small piece of retina alive on a chip, record how it responds electrically to light, and use a computational model to read what each group of cells is doing. This page is about the technology.</p>
+<h2>Why the retina</h2>
+<p>The retina is part of the central nervous system, and it is the easiest part to reach. It answers a flash of light with a small, repeatable electrical signal, so it can be tested without guessing what the tissue is "thinking". Most drug screens look at single cells or single targets and miss how a whole network of neurons behaves together. An electrical recording from intact tissue captures that network-level behavior.</p>
+<h2>The chip: ex-vivo ERG</h2>
+<div class="pair"><img src="images/retina-chip.png" alt="Cross-section drawing of the retina chip with a piece of retina placed in a sample well" loading="lazy"><p>An electroretinogram (ERG) is a recording of the retina's electrical response to light. In the clinic it is recorded from the surface of a living eye. On the chip it is recorded ex vivo: a small piece of retina sits in a sample well between electrodes, is kept alive with solution, and is stimulated with a brief flash of light. The drawing shows the chip in cross-section, with the sample wells in the middle and a piece of retina placed in one of them.</p></div>
+<p>The same approach can work with tissue from animal models, donated human retina, lab-grown retinal organoids or cultured cells. Because the tissue is on a chip, compounds can be added directly and the response of specific cell groups can be studied in isolation. Recording from a living eye (in vivo) remains the better choice for studies that follow the same subject over weeks or months.</p>
+<h2>The signal</h2>
+<div class="pair"><img src="images/retina-erg.png" alt="Typical ERG trace: response in microvolts over 1.75 seconds after a flash of light" loading="lazy"><p>The trace shows a typical response to a 1 millisecond flash of bright light, measured in microvolts. It looks like one curve, but it is the sum of several cell groups responding together:</p></div>
+<ul><li><b>a-wave</b>: the photoreceptors, the cells that detect light</li><li><b>b-wave</b>: the bipolar cells, the interneurons that pass the signal on</li><li><b>Müller component</b>: the glial support cells</li><li><b>c-wave</b>: the pigmented epithelium that supports the photoreceptors</li><li><b>Oscillatory potentials</b>: fast ripples from the inner retina</li></ul>
+<p>In a raw recording these components overlap and cannot be read off separately.</p>
+<h2>The model</h2>
+<p>The computational model uses biological knowledge of the retina to separate the recording into its components. It simulates each cell group's contribution, adds them together, and adjusts its parameters until the simulated trace matches the recorded one. The fitted parameters are the readout: amplitude terms (k1 to k10) describe how strongly each cell population responds and how the populations drive each other, and time constants (tA, tB, tM, tC) describe how fast each component is.</p>
+<img src="images/retina-model-healthy.png" alt="Healthy retina: recorded ERG, simulated ERG, the separated a-wave, b-wave, Müller and c-wave components, and the fitted parameter values" loading="lazy">
+<p class="cap">Healthy retina. Left: the recorded ERG. Middle: the simulated ERG and its separated components. Right: the fitted parameters.</p>
+<h2>Reading a disease from the parameters</h2>
+<p>X-linked retinoschisis (XLRS) is an inherited disease that damages the retina early in life. When the model is fitted to a recording from an XLRS retina, two parameters move clearly, and both agree with published results on this disease:</p>
+<ul><li><b>The b-wave is smaller</b>: k3 falls from 7.22 in the healthy fit to 2.35</li><li><b>The a-wave is slower</b>: the time constant tA rises from 15.36 to 71.52</li></ul>
+<img src="images/retina-model-xlrs.png" alt="XLRS retina: recorded ERG with a reduced b-wave, the simulated ERG overlaid, separated components, and fitted parameter values" loading="lazy">
+<p class="cap">XLRS retina. The recorded trace (black) and the simulated trace (red) overlap, and the b-wave is visibly reduced.</p>
+<p>The idea extends to other eye diseases, because each one affects different cells and therefore different parameters. This is the mapping we worked from:</p>
+<div class="tablewrap"><table><thead><tr><th>Disease</th><th>Cells affected</th><th>ERG component</th><th>Model parameters</th><th>Recording type</th></tr></thead><tbody>
+<tr><td>Glaucoma</td><td>Retinal ganglion cells</td><td>Oscillatory potentials</td><td>k7, k8, k9, tO</td><td>Pattern ERG, multifocal ERG</td></tr>
+<tr><td>Diabetic retinopathy</td><td>Photoreceptors, bipolar cells, Müller glia, pigmented epithelium</td><td>a-wave, b-wave, c-wave, Müller</td><td>k1 to k6, tA, tB, tC, tM</td><td>Full-field ERG, multifocal ERG</td></tr>
+<tr><td>Age-related macular degeneration</td><td>Photoreceptors, pigmented epithelium</td><td>a-wave, c-wave</td><td>k1, k2, k5, tA, tC</td><td>Full-field ERG, multifocal ERG</td></tr>
+<tr><td>Inherited retinal dystrophies</td><td>Photoreceptors</td><td>a-wave</td><td>k1, k2, tA</td><td>Full-field ERG</td></tr>
+</tbody></table></div>
+<h2>Where it could go</h2>
+<ul><li><b>Retinitis pigmentosa</b>: the next disease model planned after XLRS, a family of degenerations linked to oxidative stress in the outer retina</li><li><b>Combining function with structure</b>: joining the ERG model with deep learning models of retinal images (fundus photographs and optical coherence tomography), so one readout covers both how the retina works and how it looks</li><li><b>Live imaging on the chip</b>: calcium and neurotransmitter sensors read with a camera, to watch individual cells while the electrical signal is recorded</li><li><b>Beyond the eye</b>: the same idea, recording network-level electrical activity and decoding it with a model, applies to other neural tissue, for example recordings from multi-electrode arrays</li></ul>
+</main>
+<footer>© Ainur Nygmet · <a href="https://www.linkedin.com/in/nygmetainur">LinkedIn</a> · <a href="https://github.com/nygmeta/OpenLabAI">OpenLabAI on GitHub</a></footer>
+</body></html>
