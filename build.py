@@ -146,7 +146,6 @@ page("lab-automation.html", "Lab Automation", f"""
 {L(9, "XY filler challenges and findings: over-dispensing by 3.5 percent, solved with gravimetric measurement")}
 <p class="cap">Picture of XY filler: testing different media dispense</p>
 <div class="split">{L(14, "XY filler in a fume hood dispensing media into bottles")}<div>{L(1, "Bottles of media in racks")}{L(17, "Bottles of media in racks, side view")}</div></div>
-{L(18, "Racks of filled bottles on the lab bench")}
 {ps("To verify that the XY filler was dispensing the correct amount of liquid, I tested it on over 1,000 bottles with different types of media.",
     "After dispensing from the XY filler, the next step was to get the media out and dispense it into plates. Below you can see how I taught it on the robot, developed a method for it on the Hamilton, and then ran it with real samples.")}
 {L(15, "3D deck view of the Hamilton method that moves media from bottles into plates")}
