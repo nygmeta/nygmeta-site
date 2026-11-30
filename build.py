@@ -90,8 +90,10 @@ def ps(*paras):
 
 # ---------- Home ----------
 home = imgs("home")
-cards = [("lab-automation.html", home[1], "Lab Automation at Hexagon Bio", "50+ Hamilton methods for drug discovery"),
-         ("humanoids.html", home[2], "Humanoids for the Lab", "Raised VC funding for lab automation"),
+cards = [("lab-automation.html", home[1], "Lab Automation", "Hamilton methods, qualification and workcells"),
+         ("openlabai.html", "images/lab-g03.jpg", "OpenLabAI", "AI agents with guardrails for lab robots"),
+         ("retina-chip.html", "images/retina-chip.png", "Retina Chip", "Recording living retina tissue on a chip"),
+         ("humanoids.html", home[2], "Humanoids for the Lab", "Teleoperated humanoids for lab tasks"),
          ("nur-lighting.html", home[3], "Nur Lighting", "Semi-finalist, Women Entrepreneurship competition"),
          ("nur-lighting.html#ozone", imgs("nur")[-1], "Balancing Ozone", "2nd place in physics, Paris, at 14"),
          ("spiderharp.html", home[5], "SpiderHarp", "Turning mechanical vibrations into music"),
@@ -100,7 +102,7 @@ cards = [("lab-automation.html", home[1], "Lab Automation at Hexagon Bio", "50+ 
 page("index.html", "Portfolio", f"""
 <div class="hero"><img src="{home[0]}" alt="Ainur Nygmet"><div><h1>Engineering Physical Intelligence</h1>
 <p class="lede">I am a mechanical engineer and robotics founder focused on building intelligent physical systems.</p></div></div>
-{ps("Over the past decade I have worked across laboratory automation, humanoid robotics, and scientific infrastructure. I have automated workflows used by scientists at Genentech, Guardant Health, Personalis, and Hexagon Bio, and recently led development of humanoid teleoperation systems for laboratory environments.",
+{ps("I work across laboratory automation, AI agents for lab robots, and humanoid robotics. I have automated workflows used by scientists at Genentech, Guardant Health, Personalis, Hexagon Bio and DINYA DNA, built open-source software that lets AI agents run lab robots under human approval, and led development of humanoid teleoperation systems for laboratory environments.",
     "My interests lie at the intersection of robotics, AI, automation, and manufacturing: building machines that extend human capability and accelerate scientific and industrial progress.")}
 <h2>Projects</h2>
 <div class="cards">{"".join(f'<a class="card" href="{h}"><img src="{i}" alt="" loading="lazy"><div><b>{t}</b><span>{s}</span></div></a>' for h, i, t, s in cards)}</div>
