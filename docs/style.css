@@ -49,3 +49,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-a
 @media (max-width:640px){.sq .tl{grid-template-columns:repeat(2,1fr)}.sq .tl.certs{grid-template-columns:1fr}}
 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0;align-items:start}.clips video{width:100%;height:auto;background:#000;border-radius:10px}
 @media (max-width:640px){.clips{grid-template-columns:1fr 1fr}}
+
+.poem{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;margin:14px 0 34px;padding:18px 22px;border-left:3px solid var(--accent)}.poem p{margin:0 0 14px;line-height:1.6}.poem div+div{color:var(--muted)}
+@media (max-width:640px){.poem{grid-template-columns:1fr}}
