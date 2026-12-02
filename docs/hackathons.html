@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hackathons | Ainur Nygmet</title>
+<meta name="description" content="Ainur Nygmet: mechanical engineer and robotics founder building intelligent physical systems.">
+<link rel="stylesheet" href="style.css?v=5"></head><body>
+<header><div class="bar"><a class="brand" href="index.html">AINUR NYGMET</a><nav><a href="index.html">Home</a><a href="lab-automation.html">Lab Automation</a><a href="openlabai.html">OpenLabAI</a><a href="hackathons.html" class=on>Hackathons</a><a href="humanoids.html">Humanoids</a><a href="retina-chip.html">Retina Chip</a><a href="nur-lighting.html">Nur Lighting</a><a href="robotics.html">Robotics</a><a href="spiderharp.html">SpiderHarp</a><a href="art.html">Art</a><a href="about.html">About</a></nav></div></header>
+<main class="">
+<h1>Hackathons</h1>
+<p class="lede">Short builds where I put AI agents in front of real lab robots, and the times I was asked to judge other people's work.</p>
+
+<h2>Google DeepMind Enterprise Build Day: LabSpine</h2>
+<p><b>AGI House with Google DeepMind · San Francisco · May 30, 2026</b></p>
+<p>I led the team that built <b>LabSpine</b>, presented as &ldquo;Autonomous research from agent to robots.&rdquo; It is a multi-agent system that designs a laboratory automation workcell and outputs a runnable Opentrons protocol. The organizers recognized it with <b>one of the two awards in the AI for Science track</b>.</p>
+<p>The project applies AI agents to designing and checking lab automation workflows, which is the same problem I work on in OpenLabAI and in my lab automation work.</p>
+
+<h2>Built with Claude: Life Sciences: Lab Voice</h2>
+<p><b>Hosted by Anthropic and Cerebral Valley, with the Gladstone Institutes · July 2026</b></p>
+<p>About 500 researchers, clinicians, bioinformaticians and biotech builders took part. With a team, I built <b>Lab Voice</b>, a voice-controlled AI agent for the Opentrons OT-2. A scientist speaks a request, Claude turns it into a plan, deterministic code checks it, and a person confirms before anything moves. We demonstrated it on a physical OT-2.</p>
+<div class="flow"><div>Spoken request</div><i>&rarr;</i><div>Claude plans</div><i>&rarr;</i><div>Safety and capability checks</div><i>&rarr;</i><div class="gate">Person confirms</div><i>&rarr;</i><div>OT-2 runs</div><i>&rarr;</i><div>Audit trail</div></div>
+<p>The rule behind the design: free-form model output never touches hardware. Claude proposes a plan, and code that is not a language model decides whether it can run. If the request is missing details, the agent asks first. In the demo it asks which analyte and how many samples before it builds an ELISA.</p>
+<video controls playsinline preload="metadata" poster="images/labvoice-poster.jpg?v=2" src="videos/lab-voice-demo.mp4?v=2" style="width:100%;border-radius:12px;background:#000;margin:18px 0 6px"></video>
+<p style="font-size:14px;color:var(--muted)">Demo video, 3 minutes: the console, then the request running on the robot.</p>
+<p>The OT-2 ran on real hardware. Other instruments in the code are simulated. Code: <a href="https://github.com/nygmeta/Claude_Life_sciences">github.com/nygmeta/Claude_Life_sciences</a>.</p>
+
+<h2>Other hackathons</h2>
+<ul>
+<li><b>Google Gemma Hardware Hackathon (October 2026).</b> Built camera-based arm and finger mirroring for a Unitree G1 humanoid with MediaPipe, with speed limits and a tilt watchdog, and ran Gemma locally on a Jetson Orin NX to generate tool calls.</li>
+<li><b>Judge, Nebius.Build SF Robotics Hackathon (March 2026).</b> Invited to evaluate other developers' projects.</li>
+<li><b>Judge, cOmpiled-11 Startup School Hackathon (2026).</b> Invited to judge submissions.</li>
+</ul>
+</main>
+<footer>&copy; Ainur Nygmet &middot; <a href="https://www.linkedin.com/in/nygmetainur">LinkedIn</a> &middot; <a href="https://github.com/nygmeta/OpenLabAI">OpenLabAI on GitHub</a></footer>
+</body></html>
